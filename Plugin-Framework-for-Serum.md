@@ -1,8 +1,11 @@
-# (DRAFT) Plugin Framework for Serum
+# Serum Plugin Specification
 
 ## DOCUMENT HISTORY
 
-- 2019-02-26 &mdash; Initial draft
+- 2019-02-26 11:32 &mdash; Initial draft
+- 2019-04-10 15:38 &mdash; Uploaded to Gist
+- 2019-04-10 16:11 &mdash; Split reading_files callback
+- 2019-04-11 10:55 &mdash; Added version requirement callbacks
 
 ## Purpose
 
@@ -36,6 +39,13 @@ plugin may fail.
 
     Version of the plugin. Must follow the semantic versioning scheme
 
+- `elixir() :: binary()`<br>
+  `serum() :: binary()`
+
+    Version requirement of Elixir and Serum, respectively. Refer to
+    [this document](https://hexdocs.pm/elixir/Version.html#module-requirements)
+    for the string format
+
 - `description() :: binary()`
 
     Short description about what the plugin does
@@ -56,8 +66,9 @@ they will never be called.
     Called right after the build process has started. Some necessary OTP
     applications or processes should be started here.
 
-- `reading_files(type :: type(), files :: [binary()]) :: Result.t([binary()])`<br>
-  `type() :: :page | :post | :template`
+- `reading_pages(files :: [binary()]) :: Result.t([binary()])`<br>
+  `reading_posts(files :: [binary()]) :: Result.t([binary()])`<br>
+  `reading_templates(files :: [binary()]) :: Result.t([binary()])`<br>
 
     Called before reading input files. Plugins can manipulate the list of files
     to be read and pass it to the next plugin.
