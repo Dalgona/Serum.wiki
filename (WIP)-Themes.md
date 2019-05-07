@@ -6,7 +6,7 @@ A **Serum theme** is a set of predefined templates and assets which are used whi
 
 A Serum theme is a Mix project which has the following contents:
 
-- A module that implements `Serum.Theme` behaviour,
+- Modules that implement `Serum.Theme` behaviour,
 - And theme files such as templates, includes, and other assets. These files are usually stored in the `priv/` directory.
 
 ### The `Serum.Theme` behaviour
@@ -37,10 +37,37 @@ Your theme package must have at least one module that implements the `Serum.Them
 
     Returns the required version of Serum. Refer to [this document](https://hexdocs.pm/elixir/Version.html#module-requirements) for the string format.
 
-- `get_includes() :: %{optional(binary()) => binary()}`<br>
-  `get_templates() :: %{optional(binary()) => binary()}`
+- `get_includes() :: [binary()]`
 
-- `get_assets() :: [binary()]`
+    Returns a list of paths to include files. All paths in the list must end with `".html.eex"`. Anything that does not end with `".html.eex"` will be ignored.
+
+    **Example Return Value:**
+
+    ```elixir
+    [
+      "/path/to/theme/priv/includes/nav.html.eex",
+      "/path/to/theme/priv/includes/sidebar.html.eex",
+      "/path/to/theme/priv/includes/footer.html.eex"
+    ]
+    ```
+
+- `get_templates() :: [binary()]`
+
+    Returns a list of paths to template files. Each path in the list must end with one of these: `"/base.html.eex"`, `"/list.html.eex"`, `"/page.html.eex"`, and `"/post.html.eex"`. Anything else will be ignored.
+
+    **Example Return Value:**
+
+    ```elixir
+    [
+      "/path/to/theme/priv/templates/base.html.eex",
+      "/path/to/theme/priv/templates/list.html.eex",
+      "/path/to/theme/priv/templates/post.html.eex"
+    ]
+    ```
+
+- `get_assets() :: binary()`
+
+    Returns a path to the assets directory. All files in the directory pointed by the return value will be copied to the destination assets directory using `File.cp_r/2`.
 
 ## Using Serum Themes
 
