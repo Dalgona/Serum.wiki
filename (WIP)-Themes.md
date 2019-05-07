@@ -4,7 +4,43 @@ A **Serum theme** is a set of predefined templates and assets which are used whi
 
 ## How Themes Work
 
-(Work in progress)
+A Serum theme is a Mix project which has the following contents:
+
+- A module that implements `Serum.Theme` behaviour,
+- And theme files such as templates, includes, and other assets. These files are usually stored in the `priv/` directory.
+
+### The `Serum.Theme` behaviour
+
+Your theme package must have at least one module that implements the `Serum.Theme` behaviour, as Serum will call callbacks of this behaviour to ensure that your modules provide appropriate theme resources when needed.
+
+- `name() :: binary()`
+
+    Returns the name of the theme.
+
+- `description() :: binary()`
+
+    Returns a short descriptive text about the theme.
+
+- `author() :: binary()`
+
+    Returns information about the theme author, such as name, contacts, etc.
+
+- `legal() :: binary()`
+
+    Returns the legal information regarding the theme, such as copyright notice, license, etc.
+
+- `version() :: binary()`
+
+    Returns the theme version. Must follow the semantic versioning scheme.
+
+- `serum() :: binary()`
+
+    Returns the required version of Serum. Refer to [this document](https://hexdocs.pm/elixir/Version.html#module-requirements) for the string format.
+
+- `get_includes() :: %{optional(binary()) => binary()}`<br>
+  `get_templates() :: %{optional(binary()) => binary()}`
+
+- `get_assets() :: [binary()]`
 
 ## Using Serum Themes
 
