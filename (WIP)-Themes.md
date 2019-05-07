@@ -8,12 +8,30 @@ A **Serum theme** is a set of predefined templates and assets which are used whi
 
 ## Using Serum Themes
 
-To configure your Serum project to use a theme, you need to put a `:theme` key in your `serum.exs`. The value should be the "application name" of the theme package.
+To use a Serum theme, you first need to add the theme package to your dependencies list.
+
+```elixir
+# mix.exs
+defp deps do
+  [
+    {:serum, "~> 1.0"},
+    # ...
+
+    # If the theme is available on Hex.pm:
+    {:serum_theme_sample, "~> 1.0"}
+
+    # If the theme is available on somewhere else:
+    {:serum_theme_sample, git: "https://github.com/..."}
+  ]
+end
+```
+
+To configure your Serum project to use a theme, you need to put a `:theme` key in your `serum.exs`.
 
 ```elixir
 # serum.exs:
 %{
-  theme: :serum_theme_sample,
+  theme: Serum.Themes.Sample,
   # ...
 }
 ```
