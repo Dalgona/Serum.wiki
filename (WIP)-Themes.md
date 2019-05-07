@@ -26,6 +26,12 @@ defp deps do
 end
 ```
 
+Fetch and build the theme package using `mix`.
+
+```shell
+$ mix do deps.get, deps.compile
+```
+
 To configure your Serum project to use a theme, you need to put a `:theme` key in your `serum.exs`.
 
 ```elixir
@@ -37,3 +43,11 @@ To configure your Serum project to use a theme, you need to put a `:theme` key i
 ```
 
 Read the documentation provided by the theme author, to see the list of files the theme consists of. Files provided by the theme are always overridden by corresponding files in your project directory. So it is safe to remove files from your project if the theme has ones.
+
+Finally, try building your project to see if the theme is applied correctly.
+
+```shell
+$ mix serum.server
+# Or,
+$ MIX_ENV=prod mix serum.build
+```
