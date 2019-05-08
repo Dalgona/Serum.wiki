@@ -65,9 +65,11 @@ Your theme package must have at least one module that implements the `Serum.Them
     ]
     ```
 
-- `get_assets() :: binary()`
+- `get_assets() :: binary() | false`
 
     Returns a path to the assets directory. All files in the directory pointed by the returned value will be copied to the destination assets directory using `File.cp_r/2`.
+
+    This callback may return `false` to indicate that no asset will be copied.
 
 ## Using Serum Themes
 
